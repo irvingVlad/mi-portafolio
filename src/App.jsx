@@ -4,10 +4,10 @@ import { useForm, ValidationError } from "@formspree/react";
 const NAV_LINKS = ["Inicio", "Sobre mí", "Habilidades", "Experiencia", "Proyectos", "Contacto"];
 
 const SKILLS = {
-  Lenguajes: ["Java", "JavaScript", "C#", "C++"],
-  Frontend: ["React", "TypeScript", "Vite", "Axios", "HTML5", "CSS3", "Bootstrap", "SASS"],
-  "Backend & Frameworks": ["Spring Boot 3.x", "Node.js", "REST APIs", "JWT", "Swagger/OpenAPI"],
-  "Bases de Datos": ["PostgreSQL", "MongoDB"],
+  Lenguajes: ["Java", "JavaScript", "C#"],
+  Frontend: ["React", "TypeScript", "Vite", "HTML5", "CSS3"],
+  "Backend & Frameworks": ["Spring Boot", "REST APIs", "JWT", "Swagger/OpenAPI"],
+  "Bases de Datos": ["PostgreSQL"],
   "DevOps & Herramientas": ["Docker", "Docker Compose", "Git", "GitHub"],
   Ciberseguridad: ["OWASP Top 10", "Seguridad Web", "Hardening de Contenedores", "Kali Linux"],
 };
@@ -16,7 +16,7 @@ const EXPERIENCE = [
   {
     role: "Encargado de Inventario y Sistemas de Información",
     company: "Industrias Unidas S.A.",
-    date: "2016 — 2025",
+    date: "2016 — 2026",
     bullets: [
       "Gestión, control y optimización de flujos de inventario y stock mediante la plataforma empresarial AS400.",
       "Diseño y automatización de reportes de control operativo con modelos avanzados de análisis de datos en Excel.",
@@ -29,7 +29,7 @@ const PROJECTS = [
   {
     title: "Hospital Management System",
     description:
-      "Full-stack hospital management application built on a decoupled client-server architecture. Backend developed in Spring Boot with a REST API fully documented via Swagger, JWT-based authentication, and full environment orchestration with Docker Compose. Frontend built as a responsive SPA with React and TypeScript.",
+      "Aplicación full-stack de gestión hospitalaria con arquitectura cliente-servidor desacoplada. Backend en Spring Boot con API REST documentada en Swagger, autenticación con JWT y entorno orquestado con Docker Compose. Frontend como SPA responsiva con React y TypeScript.",
     tech: ["React", "TypeScript", "Spring Boot", "PostgreSQL", "JWT", "Swagger", "Docker"],
     color: "#00f5c4",
     icon: "🏥",
@@ -402,7 +402,8 @@ const STYLE = `
   /* PROJECTS */
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(340px, 520px));
+    justify-content: center;
     gap: 1.5rem;
   }
   .project-card {
@@ -665,7 +666,10 @@ const STYLE = `
   }
 
   @media (max-width: 768px) {
-    .nav-links { display: none; }
+    .nav { padding: 0 1rem; }
+    .nav-logo { display: none; }
+    .nav-links { gap: 1.1rem; width: 100%; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .nav-links a { font-size: 0.7rem; }
     .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
     .projects-grid { grid-template-columns: 1fr; }
     .hero-stats { gap: 1.5rem; }
@@ -752,9 +756,9 @@ export default function Portfolio() {
           </div>
           <div className="hero-stats">
             {[
-              { v: "4+", l: "Proyectos" },
+              { v: String(PROJECTS.length), l: "Proyectos" },
               { v: "10+", l: "Tecnologías" },
-              { v: "B1", l: "Inglés técnico" },
+              { v: "EN", l: "Inglés intermedio" },
             ].map(({ v, l }) => (
               <div key={l}>
                 <div className="stat-value" translate="no">{v}</div>
@@ -784,12 +788,12 @@ export default function Portfolio() {
             <p>
               Mi stack principal es <strong>React + TypeScript</strong> en el frontend y{" "}
               <strong>Java + Spring Boot</strong> en el backend, con bases de datos
-              relacionales como PostgreSQL y documentos como MongoDB. Aplico autenticación
+              relacionales como PostgreSQL. Aplico autenticación
               basada en JWT, documentación de APIs con Swagger/OpenAPI, y metodologías como
               Scrum y Unified Process.
             </p>
             <p>
-              Estoy próximo a graduarme de <strong>Ingeniería en Desarrollo de Software</strong>{" "}
+              Soy estudiante de 4.º año de <strong>Ingeniería en Desarrollo de Software</strong>{" "}
               en la Universidad de El Salvador. Fuera del desarrollo, exploro{" "}
               <strong>ciberseguridad ofensiva</strong> (OWASP Top 10, hardening de
               contenedores) en mi home lab con Kali Linux.
@@ -800,10 +804,10 @@ export default function Portfolio() {
             {[
               ["Universidad", "UES"],
               ["Carrera", "Ing. Desarrollo de Software"],
-              ["Estado académico", "Próximo a graduarse"],
+              ["Estado académico", "Cursando 4.º año"],
               ["Ubicación", "El Salvador"],
               ["Disponibilidad", "Abierto a oportunidades"],
-              ["Inglés", "B1 — Intermedio"],
+              ["Inglés", "Intermedio"],
             ].map(([k, v]) => (
               <div className="about-info-row" key={k}>
                 <span>{k}</span>
@@ -925,7 +929,7 @@ export default function Portfolio() {
                 { icon: "⌥", label: "github.com/irvingVlad", href: "https://github.com/irvingVlad" },
                 { icon: "in", label: "linkedin.com/in/irving-vladimir", href: "https://www.linkedin.com/in/irving-vladimir-perez-javier-593a3972" },
               ].map(({ icon, label, href }) => (
-                <a className="contact-item" href={href} key={label}>
+                <a className="contact-item" href={href} key={label} {...(href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
                   <span className="contact-item-icon">{icon}</span>
                   <span>{label}</span>
                 </a>
