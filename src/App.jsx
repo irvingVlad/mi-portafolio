@@ -27,6 +27,16 @@ const EXPERIENCE = [
 
 const PROJECTS = [
   {
+    title: "Inventory Management API",
+    description:
+      "API REST de inventario con autenticación JWT, roles ADMIN/EMPLEADO y auditoría de cada movimiento de stock (stock anterior, resultante, motivo y usuario). Las salidas usan bloqueo pesimista dentro de una transacción para evitar stock negativo por peticiones simultáneas. Secretos fuera del repositorio, validación de entradas y manejo global de errores. Documentado con decisiones de seguridad alineadas a OWASP.",
+    tech: ["Java", "Spring Boot", "Spring Security", "JWT", "PostgreSQL", "Docker"],
+    color: "#7c6bff",
+    icon: "📦",
+    github: "https://github.com/irvingVlad/inventory-management-system",
+    demo: null,
+  },
+  {
     title: "Hospital Management System",
     description:
       "Aplicación full-stack de gestión hospitalaria con arquitectura cliente-servidor desacoplada. Backend en Spring Boot con API REST documentada en Swagger, autenticación con JWT y entorno orquestado con Docker Compose. Frontend como SPA responsiva con React y TypeScript.",
