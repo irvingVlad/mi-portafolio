@@ -29,7 +29,7 @@ const PROJECTS = [
   {
     title: "Sistema de Inventario Full-Stack",
     description:
-      "API REST con interfaz web para gestionar inventario: autenticación JWT, roles ADMIN/EMPLEADO y auditoría de cada movimiento de stock (stock anterior, resultante, motivo y usuario). Las salidas usan bloqueo pesimista dentro de una transacción para evitar stock negativo por peticiones simultáneas. Secretos fuera del repositorio, validación de entradas y manejo global de errores. Documentado con decisiones de seguridad alineadas a OWASP.",
+      "API REST con interfaz web para gestionar inventario: autenticación JWT, roles ADMIN/EMPLEADO y auditoría de cada movimiento de stock (stock anterior, resultante, motivo y usuario). Las salidas usan bloqueo pesimista dentro de una transacción para evitar stock negativo por peticiones simultáneas. Secretos fuera del repositorio, validación de entradas y manejo global de errores. Auditado con OWASP ZAP y revisión manual: 5 hallazgos demostrados, corregidos y verificados (registro público, fuerza bruta en login, sobrescritura por id, documentación expuesta y cabeceras).",
     tech: ["Java", "Spring Boot", "Spring Security", "JWT", "PostgreSQL", "React", "TypeScript", "Docker"],
     color: "#7c6bff",
     icon: "📦",
