@@ -29,7 +29,12 @@ const PROJECTS = [
   {
     title: "Sistema POS y Facturación",
     description:
-      "Punto de venta full-stack para minisúper: venta con lector de código de barras, IVA incluido y cálculo de cambio, ticket PDF de 80 mm con correlativo sin huecos, apertura y cierre de caja con arqueo, roles ADMIN/CAJERO con JWT y reportes por día y por cajero. Cada venta es una sola transacción; bloqueo optimista en el stock y SELECT ... FOR UPDATE en el correlativo para que dos cajeros puedan vender al mismo tiempo sin errores. Pruebas unitarias con JUnit 5 y Mockito, y CI con GitHub Actions contra PostgreSQL.",
+      "Punto de venta full-stack para minisúper con lector de código de barras, ticket PDF de 80 mm, apertura y cierre de caja con arqueo, y reportes por día y por cajero.",
+    highlights: [
+      "Cada venta es una sola transacción; correlativo sin huecos con SELECT ... FOR UPDATE",
+      "Bloqueo optimista en el stock: dos cajeros venden a la vez sin errores",
+      "Roles ADMIN/CAJERO con JWT, pruebas con JUnit 5 y Mockito, CI con GitHub Actions",
+    ],
     tech: ["Java", "Spring Boot", "Spring Security", "JWT", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "JUnit", "GitHub Actions"],
     color: "#ffb020",
     icon: "🧾",
@@ -39,7 +44,12 @@ const PROJECTS = [
   {
     title: "Sistema de Inventario Full-Stack",
     description:
-      "API REST con interfaz web para gestionar inventario: autenticación JWT, roles ADMIN/EMPLEADO y auditoría de cada movimiento de stock (stock anterior, resultante, motivo y usuario). Las salidas usan bloqueo pesimista dentro de una transacción para evitar stock negativo por peticiones simultáneas. Secretos fuera del repositorio, validación de entradas y manejo global de errores. Auditado con OWASP ZAP y revisión manual: 5 hallazgos demostrados, corregidos y verificados (registro público, fuerza bruta en login, sobrescritura por id, documentación expuesta y cabeceras).",
+      "API REST con interfaz web para gestionar inventario, con auditoría de cada movimiento de stock (stock anterior, resultante, motivo y usuario).",
+    highlights: [
+      "Salidas con bloqueo pesimista en una transacción: sin stock negativo por peticiones simultáneas",
+      "Auditado con OWASP ZAP y revisión manual: 5 hallazgos demostrados, corregidos y verificados",
+      "JWT con roles ADMIN/EMPLEADO, límite de intentos de login y CI con GitHub Actions",
+    ],
     tech: ["Java", "Spring Boot", "Spring Security", "JWT", "PostgreSQL", "React", "TypeScript", "Docker"],
     color: "#7c6bff",
     icon: "📦",
@@ -490,6 +500,26 @@ const STYLE = `
     line-height: 1.65;
     margin-bottom: 1.5rem;
   }
+  .project-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin: -0.75rem 0 1.5rem;
+  }
+  .project-points li {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  .project-points li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
   .project-techs {
     display: flex;
     flex-wrap: wrap;
@@ -773,12 +803,13 @@ export default function Portfolio() {
           <div className="hero-ctas">
             <a href="#proyectos" className="btn-primary">Ver proyectos →</a>
             <a href="#contacto" className="btn-secondary">Contáctame</a>
+            <a href="/IRVING_CV_Irving_Vladimir.pdf" className="btn-secondary" download>Descargar CV ↓</a>
           </div>
           <div className="hero-stats">
             {[
-              { v: String(PROJECTS.length), l: "Proyectos" },
-              { v: "10+", l: "Tecnologías" },
-              { v: "EN", l: "Inglés intermedio" },
+              { v: String(PROJECTS.length), l: "Proyectos full-stack" },
+              { v: "5", l: "Vulnerabilidades corregidas" },
+              { v: "CI", l: "GitHub Actions" },
             ].map(({ v, l }) => (
               <div key={l}>
                 <div className="stat-value" translate="no">{v}</div>
@@ -913,6 +944,13 @@ export default function Portfolio() {
               </div>
               <div className="project-title">{p.title}</div>
               <div className="project-desc">{p.description}</div>
+              {p.highlights && (
+                <ul className="project-points">
+                  {p.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              )}
               <div className="project-techs">
                 {p.tech.map((t) => (
                   <span
