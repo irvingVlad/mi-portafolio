@@ -5,10 +5,10 @@ const NAV_LINKS = ["Inicio", "Sobre mí", "Habilidades", "Experiencia", "Proyect
 
 const SKILLS = {
   Lenguajes: ["Java", "JavaScript", "C#"],
-  Frontend: ["React", "TypeScript", "Vite", "HTML5", "CSS3"],
+  Frontend: ["React", "TypeScript", "Vite", "Tailwind CSS", "HTML5", "CSS3"],
   "Backend & Frameworks": ["Spring Boot", "REST APIs", "JWT", "Swagger/OpenAPI"],
   "Bases de Datos": ["PostgreSQL"],
-  "DevOps & Herramientas": ["Docker", "Docker Compose", "Git", "GitHub"],
+  "DevOps & Herramientas": ["Docker", "Docker Compose", "Git", "GitHub", "GitHub Actions"],
   Ciberseguridad: ["OWASP Top 10", "Seguridad Web", "Hardening de Contenedores", "Kali Linux"],
 };
 
@@ -26,6 +26,16 @@ const EXPERIENCE = [
 ];
 
 const PROJECTS = [
+  {
+    title: "Sistema POS y Facturación",
+    description:
+      "Punto de venta full-stack para minisúper: venta con lector de código de barras, IVA incluido y cálculo de cambio, ticket PDF de 80 mm con correlativo sin huecos, apertura y cierre de caja con arqueo, roles ADMIN/CAJERO con JWT y reportes por día y por cajero. Cada venta es una sola transacción; bloqueo optimista en el stock y SELECT ... FOR UPDATE en el correlativo para que dos cajeros puedan vender al mismo tiempo sin errores. Pruebas unitarias con JUnit 5 y Mockito, y CI con GitHub Actions contra PostgreSQL.",
+    tech: ["Java", "Spring Boot", "Spring Security", "JWT", "PostgreSQL", "React", "TypeScript", "Tailwind CSS", "JUnit", "GitHub Actions"],
+    color: "#ffb020",
+    icon: "🧾",
+    github: "https://github.com/irvingVlad/pos-facturacion",
+    demo: null,
+  },
   {
     title: "Sistema de Inventario Full-Stack",
     description:
